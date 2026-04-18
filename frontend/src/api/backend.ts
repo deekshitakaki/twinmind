@@ -11,7 +11,7 @@ export async function transcribeAudio(args: {
   const form = new FormData()
   form.append('audio', args.blob, args.filename ?? 'chunk.webm')
 
-  const res = await fetch('${BASE_URL}/api/transcribe', {
+  const res = await fetch(`${BASE_URL}/api/transcribe`, {
     method: 'POST',
     headers: { [API_KEY_HEADER]: args.apiKey },
     body: form,
@@ -27,7 +27,7 @@ export async function fetchSuggestions(args: {
   suggestionPrompt: string
   moment?: MomentSignals
 }): Promise<{ raw: string; suggestions: Suggestion[] | null }> {
-  const res = await fetch('${BASE_URL}/api/suggest', {
+  const res = await fetch(`${BASE_URL}/api/suggest`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -57,7 +57,7 @@ export async function streamChat(args: {
   signal?: AbortSignal
 }) {
   try {
-    const res = await fetch('${BASE_URL}/api/chat-stream', {
+    const res = await fetch(`${BASE_URL}/api/chat-stream`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

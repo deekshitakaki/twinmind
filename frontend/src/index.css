@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  --bg: #141414;
+  --panel: #1d1d1d;
+  --border: #2a2a2a;
+  --accent: #7a9e7e;
+  --accent-hover: #6b8f6f;
+  --text-primary: #f4f1ea;
+  --text-secondary: #a8a29e;
+  --text-muted: #6b6b6b;
+  --suggestion-question: #3b82f6;
+  --suggestion-fact: #f59e0b;
+  --suggestion-insight: #7a9e7e;
+  --badge-question-bg: #222222;
+  --badge-question-text: #3b82f6;
+  --badge-question-border: #3b82f6;
+  --badge-fact-bg: #222222;
+  --badge-fact-text: #f59e0b;
+  --badge-fact-border: #f59e0b;
+  --badge-insight-bg: #222222;
+  --badge-insight-text: #7a9e7e;
+  --badge-insight-border: #7a9e7e;
+  background: var(--bg);
+  color: var(--text-primary);
+}

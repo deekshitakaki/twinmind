@@ -13,15 +13,16 @@ export function SettingsModal(props: {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(20,20,20,0.85)' }}>
-      <div className="w-full max-w-3xl rounded-xl border" style={{ borderColor: 'var(--border)', background: '#1d1d1d', boxShadow: '0 8px 32px 0 rgba(20,20,20,0.25)' }}>
-        <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: 'var(--border)' }}>
+      <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border" style={{ borderColor: 'var(--border)', background: '#1d1d1d', boxShadow: '0 8px 32px 0 rgba(20,20,20,0.25)' }}>
+        <div className="flex items-center justify-between border-b px-4 py-3 relative" style={{ borderColor: 'var(--border)' }}>
           <div className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Settings</div>
           <button
-            className="rounded-lg border px-4 py-2 text-xs font-medium transition-colors"
-            style={{ background: 'transparent', borderColor: 'var(--border)', color: 'var(--text-primary)' }}
+            aria-label="Close"
+            className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-full border border-zinc-700 hover:bg-zinc-800 text-2xl font-bold text-zinc-300 transition-colors"
+            style={{ lineHeight: 1, background: 'transparent', borderColor: 'var(--border)', color: 'var(--text-primary)' }}
             onClick={props.onClose}
           >
-            Close
+            ×
           </button>
         </div>
 

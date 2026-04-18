@@ -25,7 +25,7 @@ export function TranscriptPanel(props: { transcript: TranscriptSegment[]; status
         )}
         {props.transcript.length === 0 ? (
           <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Start recording. Transcript will appear here in ~30s chunks.
+            Start recording.
           </div>
         ) : (
           <div className="space-y-3">

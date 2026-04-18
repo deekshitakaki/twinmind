@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState, useEffect } from 'react'
 import { buildSuggestionBatch, fetchSuggestions, streamChat, toOpenAiMessages, transcribeAudio } from './api/backend'
 import { ChatPanel } from './components/ChatPanel'
 import { SettingsModal } from './components/SettingsModal'
@@ -183,12 +183,20 @@ export default function App() {
     transcriptText,
   ])
 
+
+
+
+  // Auto-refresh suggestions every 30 seconds if transcript exists and not suggestBusy
   useInterval(() => {
-    // Only run suggestions if transcript is non-empty and valid
-    if (apiKeySet && transcript.length > 0 && transcriptText.trim().length > 0) {
+    if (
+      transcript.length > 0 &&
+      transcriptText.trim().length > 0 &&
+      !suggestBusy &&
+      apiKeySet
+    ) {
       void runSuggestions()
     }
-  }, apiKeySet ? 30_000 : null)
+  }, 30000)
 
   const onSend = useCallback(
     (text: string, opts?: { mode?: 'chat' | 'click' }) => {
@@ -295,7 +303,7 @@ export default function App() {
         if (!text) return
         const seg: TranscriptSegment = { id: crypto.randomUUID(), createdAt: Date.now(), text }
         setTranscript((prev) => [...prev, seg])
-        void runSuggestions()
+        // Do NOT trigger suggestions here; let useEffect handle it after transcript updates
       } catch (e) {
         setSuggestError(e instanceof Error ? e.message : 'Transcription error')
       } finally {
@@ -303,6 +311,22 @@ export default function App() {
       }
     },
   })
+
+  // Trigger suggestions only after transcript updates
+  // This ensures suggestions always use the latest transcript
+  useEffect(() => {
+    // Only run if transcript is non-empty, not busy, and not recording
+    if (
+      transcript.length > 0 &&
+      transcriptText.trim().length > 0 &&
+      !suggestBusy &&
+      //!transcribeBusy &&
+      apiKeySet
+    ) {
+      void runSuggestions()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [transcript])
 
   const exportJson = useCallback(() => {
     const payload = {
